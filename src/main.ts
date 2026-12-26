@@ -63,6 +63,7 @@ function close() {
   last = performance.now()
 }
 function showResult() {
+  sounds.stopMusic()
   overlay("result", result(battle!.result!, stage, earned, battle!.blue.kills, battle!.blue.hacker))
 }
 function back() {
@@ -73,6 +74,7 @@ function back() {
 }
 function home(reset = true) {
   close()
+  sounds.stopMusic()
   battle = undefined
   field = undefined
   if (reset) stage = Math.min(stages.length - 1, profile.victories[profile.difficulty])
@@ -95,6 +97,7 @@ function start() {
   arrow = 0
   attachControls(f, b, toast)
   toast("Train troops, then choose Attack to break the red keep!")
+  sounds.startMusic()
 }
 function recruit(k: Kind) {
   const a = battle!.blue
@@ -191,6 +194,8 @@ document.addEventListener("click", (e) => {
       profile.muted = !profile.muted
       save()
       sounds.unlock()
+      if (profile.muted) sounds.stopMusic()
+      else if (battle) sounds.startMusic()
       if (battle) overlay("pause", pause(profile.muted, profile.hacker))
       else home(false)
       break
@@ -227,7 +232,10 @@ window.addEventListener("keyup", (e) => {
   if (e.key.startsWith("Arrow")) arrow = 0
 })
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && battle && !dialog.open) overlay("pause", pause(profile.muted, profile.hacker))
+  if (document.hidden) {
+    sounds.stopMusic()
+    if (battle && !dialog.open) overlay("pause", pause(profile.muted, profile.hacker))
+  } else if (battle) sounds.startMusic()
 })
 window.addEventListener("resize", () => {
   if (field && battle) field.draw(battle, 0)
