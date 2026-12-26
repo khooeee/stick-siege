@@ -10,6 +10,12 @@ const waves: Kind[][] = [
   ["Mage", "Swordwrath", "Archidon", "Berserker", "Giant", "Archidon", "Mage", "Giant"],
   ["Berserker", "Mage", "Archidon", "Giant", "Mage", "Berserker", "Giant", "Necromancer"],
 ]
+const hackerWave: [Kind, number][] = [
+  ["Swordwrath", 3],
+  ["Archidon", 4],
+  ["Giant", 5],
+  ["Necromancer", 1],
+]
 const redKeepHealth = (stage: number, power: number) => 1350 + stage * 275 + power * 200
 // Hacker mode grows the red keep to 50000 health while preserving damage taken.
 function hackRedKeep(b: Battle, on: boolean) {
@@ -26,6 +32,7 @@ export class Battle {
   wave = 0
   nextAttack: number
   nextPurchase = 0
+  nextWave = 5
   control: Control = { direction: 0 }
   shots: Shot[] = []
   result: "Victory" | "Defeat" | "Draw" | undefined
@@ -59,6 +66,8 @@ export class Battle {
       this.nextAttack - this.elapsed < 6
     )
       a.order = "Defend"
+    // Hacker mode replaces enemy purchases with scripted waves.
+    if (this.blue.hacker) return
     if (this.elapsed < this.nextPurchase || a.queue.length > 1) return
     const roster = waves[this.stage]
     const buy = roster[this.wave % roster.length]
@@ -69,10 +78,20 @@ export class Battle {
     } else if (train(a, buy)) this.wave++
     this.nextPurchase = this.elapsed + [4, 2, 1, 0.6][difficulty]
   }
+  // Hacker mode reinforcements: a fixed wave every five seconds,
+  // ignoring the army cap so the red keep never runs out of attackers.
+  spawnWave() {
+    if (!this.blue.hacker || this.elapsed < this.nextWave) return
+    this.nextWave = this.elapsed + 5
+    const a = this.red
+    for (const [kind, count] of hackerWave)
+      for (let i = 0; i < count; i++) spawn(a, kind)
+  }
   tick() {
     if (this.result) return
     this.elapsed += step
     this.commandEnemy()
+    this.spawnWave()
     produce(this.blue, 6)
     produce(this.red, [1, 7, 13, 23][this.difficulty] + this.stage * 2)
     fight(this.blue, this.red, this.shots, this.control, this.fx)

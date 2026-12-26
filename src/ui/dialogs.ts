@@ -33,7 +33,7 @@ export function guide() {
     <p>Tap your fighter to take command. Tap the ground to move, or a foe to chase it. Fighters strike automatically. Tap again or choose an order to release. Drag the field or tap the little map at the top to look around.</p>
     <p>Keyboard shortcuts include 1–7 to train, A / D / R for orders, arrows to move or pan, and Space to pause.</p>
     <h2>${icon("terminal")} Hacker mode</h2>
-    <p>Flip the Hacker switch on the title screen or the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown, and the enemy keep gets 50000 health. Flipping it mid-battle applies immediately.</p>
+    <p>Flip the Hacker switch on the title screen or the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown. The enemy keep gets 50000 health and the enemy sends 3 Swordwrath, 4 Archidon, 5 Giant and 1 Necromancer every 5 seconds. Flipping it mid-battle applies immediately.</p>
     <h2>${icon("gem")} Grow your army</h2>
     <p>Finish a battle to earn a crystal for every four enemies defeated, up to three. Win to earn more and unlock the next battlefield. Armory upgrades last across all difficulties.</p>
     ${kinds.map((k) => `<div class="bio">${portrait(k)}<div><strong>${k}</strong><br>${descriptions[k]}</div></div>`).join("")}
