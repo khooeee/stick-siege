@@ -1,0 +1,192 @@
+dialog {
+  width: max-content;
+  max-width: 94vw;
+  max-height: 91dvh;
+  padding: 0;
+  margin: auto;
+  border: 2px solid #f8cb88;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #37304e, #201c35 57%, #1e1a2c);
+  color: var(--paper);
+  scrollbar-width: thin;
+  box-shadow:
+    0 0 0 5px #100c21,
+    0 18px 55px #0b091ac7,
+    inset 0 0 0 5px #665066;
+}
+dialog::backdrop {
+  background: #09071caa;
+  backdrop-filter: blur(5px);
+}
+.panel {
+  position: relative;
+  width: min(410px, 92vw);
+  padding: 30px 30px 26px;
+  font-size: clamp(14px, 2.2vh, 17px);
+  text-align: center;
+}
+.panel.wide {
+  width: min(720px, 92vw);
+}
+#back {
+  position: absolute;
+  right: 17px;
+  top: 17px;
+  font-size: 16px;
+}
+.panel h1,
+.panel h2 {
+  font:
+    400 2.1em Lilita,
+    sans-serif;
+  color: var(--gold);
+  margin: 0 0 0.3em;
+  text-shadow: 0 3px var(--night);
+  letter-spacing: 0.01em;
+}
+.panel h2 {
+  font-size: 1.38em;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 0.75em;
+}
+.panel p {
+  margin: 0.5em auto 1em;
+  line-height: 1.45;
+}
+.panel strong,
+.forms .active {
+  color: var(--aqua);
+}
+.panel > .plaque {
+  width: 94%;
+  margin: 1em auto;
+  font-size: 1.2em;
+}
+.panel > .plain {
+  font-size: 1.15em;
+  color: #e3d8e8;
+}
+.crest {
+  font-size: 46px;
+}
+.balance {
+  color: var(--aqua);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font:
+    1.3em Lilita,
+    sans-serif;
+  margin: 0.65em auto;
+}
+.bio,
+.upgrade {
+  background: #100d226e;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  margin-top: 6px;
+}
+.guide,
+.upgrade {
+  text-align: left;
+}
+.bio canvas {
+  width: 65px;
+  border-radius: 10px;
+  background: linear-gradient(#b37d91, #ecbb9e);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.tabs button {
+  padding: 4px 1px 8px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid #80708c;
+  background: #211c35;
+  font-size: 0.83em;
+}
+.tabs canvas {
+  display: block;
+  width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  background: linear-gradient(transparent, #af8092);
+  margin-bottom: 6px;
+}
+.tabs .chosen,
+.orders .chosen {
+  border-color: #73ffe7;
+  background: #165663;
+  color: #c9ffef;
+}
+.summary h2 {
+  justify-content: center;
+}
+.summary p,
+.panel .note {
+  margin-bottom: 0.4em;
+}
+.panel .note {
+  color: #d6c3d8;
+  font-size: 0.9em;
+  margin-top: 1.35em;
+}
+.forms {
+  margin: 12px 0;
+}
+.upgrades {
+  margin: 14px 0;
+}
+.upgrade {
+  justify-content: space-between;
+  font-size: 0.9em;
+}
+.upgrade button {
+  min-width: 5em;
+  font-size: 1.16em;
+}
+@media (max-width: 650px) {
+  .panel {
+    padding: 23px 16px;
+  }
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tabs canvas {
+    height: 48px;
+  }
+  #back {
+    font-size: 13px;
+  }
+}
+.crest.won .icon {
+  animation:
+    appear 0.55s ease-out,
+    shine 2s 0.55s infinite ease-in-out;
+}
+@keyframes appear {
+  from {
+    transform: scale(0.2) rotate(-65deg);
+  }
+  65% {
+    transform: scale(1.4) rotate(10deg);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes shine {
+  50% {
+    filter: drop-shadow(0 0 12px #ffbe3da6);
+    transform: translateY(-3px);
+  }
+}

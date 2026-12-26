@@ -1,0 +1,53 @@
+<svg viewBox="0 0 560 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stick Siege" class="wordmark">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff8de"/>
+      <stop offset=".5" stop-color="#f6e8cf"/><stop offset="1" stop-color="#d0b99e"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#fff6ae"/><stop offset=".26" stop-color="#ffdd65"/>
+      <stop offset=".52" stop-color="#ffcd42"/><stop offset=".53" stop-color="#ffb62a"/>
+      <stop offset="1" stop-color="#e6771d"/>
+    </linearGradient>
+    <path id="s" d="M6 86 5 62 20 73 51 73 51 63 10 51 4 42 4 15 20 1 63 1 77 13 77 34 62 25 31 25 31 34 71 46 79 56 79 84 63 98 20 98Z"/>
+    <path id="i" d="M0 1H50L43 12V86L51 98H0L8 86V12Z"/>
+    <path id="e" d="M0 1H76V32L64 24H36V38H57L65 33V67L56 61H36V75H65L78 63V98H0L7 87V12Z"/>
+    <g id="stick">
+      <use href="#s" transform="translate(54 70) rotate(-6) scale(1.08 1.06)"/>
+      <path transform="translate(148 59) rotate(-3)" d="M0 0H90V36L78 25H61V88L70 100H20L28 88V25H12L0 36Z"/>
+      <use href="#i" transform="translate(250 55) scale(1.14 1)"/>
+      <path transform="translate(320 55) rotate(3)" d="M18 0H68L82 13V40L65 25H31V75H65L82 60V87L67 100H18L1 85V15Z"/>
+      <path transform="translate(414 61) rotate(6)" d="M0 0H45L37 10V37L60 9L56 0H98L60 47L99 106H54L60 96L37 63V96L42 106H0L7 96V12Z"/>
+    </g>
+    <g id="siege">
+      <use href="#s" transform="translate(18 190) rotate(-6) scale(1.34 1.27)"/>
+      <use href="#i" transform="translate(139 179) rotate(-3) scale(1.27 1.14)"/>
+      <use href="#e" transform="translate(214 173) scale(1.17 1.13)"/>
+      <path transform="translate(319 173) rotate(3)" d="M20 1H81L97 17V43L77 28H35V85H65V70H56L47 48H97V97L81 114H20L0 96V20Z"/>
+      <use href="#e" transform="translate(432 179) rotate(6) scale(1.29 1.27)"/>
+    </g>
+    <g id="ornament">
+      <path d="M47 46 215 33 236 41 202 40Z" fill="#f7b540"/>
+      <path d="M153 27 220 28 232 34Z" fill="#ffdf77"/>
+      <path d="m32 47 8-5 6 4-6 5Z" fill="#ffcf53"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#ornament"/><use href="#ornament" transform="translate(560) scale(-1 1)"/>
+    <path d="M235 13 264 29 280 4 296 29 325 13 312 44H248Z" fill="url(#amber)" stroke="#301728" stroke-width="4"/>
+    <path d="M280 17 288 29 280 39 272 29Z" fill="#1fced0" stroke="#61341d" stroke-width="3"/>
+    <g stroke="#120e20" stroke-width="15">
+      <use href="#stick" y="8"/><use href="#siege" y="9"/>
+      <use href="#stick"/><use href="#siege"/>
+    </g>
+    <use href="#stick" y="7" fill="#805655" stroke="#805655" stroke-width="3"/>
+    <use href="#siege" y="7" fill="#983723" stroke="#983723" stroke-width="4"/>
+    <use href="#stick" fill="url(#steel)" stroke="#fffbe4" stroke-width="2"/>
+    <use href="#siege" fill="url(#amber)" stroke="#ffeb8c" stroke-width="2"/>
+    <path d="M124 317 249 303 265 312 250 318Z M436 317 311 303 295 312 310 318Z" fill="url(#amber)" stroke="#251322" stroke-width="3"/>
+    <path d="M280 295 301 311 280 332 259 311Z" fill="#f8b841" stroke="#251322" stroke-width="5"/>
+    <path d="M280 301 294 311 280 324 266 311Z" fill="#007594"/>
+    <path d="M280 301 294 311H266Z" fill="#8afff2"/>
+    <path d="m106 54 3 14 15 3-15 3-3 16-3-16-16-3 16-3Z M457 247l2 11 12 2-12 3-2 12-3-12-12-3 12-2Z" fill="white"/>
+  </g>
+</svg>
