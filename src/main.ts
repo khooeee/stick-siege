@@ -1,6 +1,6 @@
 import { attachControls } from "./ui/controls.ts"
 import { cancel, miners, room, step, train, type Order } from "./game/army.ts"
-import { Battle } from "./game/battle.ts"
+import { Battle, setHacker } from "./game/battle.ts"
 import { difficulties, fresh, restore, reward, stages, upgrade, type Profile } from "./game/progress.ts"
 import { base, kinds, type Kind } from "./game/roster.ts"
 import { Field } from "./art/field.ts"
@@ -63,12 +63,12 @@ function close() {
   last = performance.now()
 }
 function showResult() {
-  overlay("result", result(battle!.result!, stage, earned, battle!.blue.kills))
+  overlay("result", result(battle!.result!, stage, earned, battle!.blue.kills, battle!.blue.hacker))
 }
 function back() {
   if (page === "result") return home()
   if (battle?.result) return showResult()
-  if (battle && page === "guide") return overlay("pause", pause(profile.muted))
+  if (battle && page === "guide") return overlay("pause", pause(profile.muted, profile.hacker))
   close()
 }
 function home(reset = true) {
@@ -99,9 +99,19 @@ function start() {
 function recruit(k: Kind) {
   const a = battle!.blue
   if (train(a, k)) sounds.play("buy")
-  else if (room(a) <= 0) toast("Army full")
-  else if (k === "Miner" && miners(a) >= 6) toast("You already have six miners")
+  else if (room(a) <= 0) toast(a.hacker ? "Army full: errno 36. The devs' cap still applies. Nice try." : "Army full")
+  else if (k === "Miner" && miners(a) >= 6)
+    toast(a.hacker ? "miner quota exceeded: 6 (hardcoded by the devs)" : "You already have six miners")
   else toast(`You need ${Math.ceil(base[k].gold - a.gold)} more gold`)
+}
+function toggleHacker() {
+  profile.hacker = !profile.hacker
+  save()
+  root.classList.toggle("hacker", profile.hacker)
+  if (battle) {
+    setHacker(battle, profile.hacker)
+    overlay("pause", pause(profile.muted, profile.hacker))
+  } else home(false)
 }
 function order(name: Order) {
   battle!.blue.order = name
@@ -161,7 +171,10 @@ document.addEventListener("click", (e) => {
       overlay(id, modes(profile))
       break
     case "pause":
-      overlay(id, pause(profile.muted))
+      overlay(id, pause(profile.muted, profile.hacker))
+      break
+    case "hacker":
+      toggleHacker()
       break
     case "resume":
     case "back":
@@ -178,7 +191,7 @@ document.addEventListener("click", (e) => {
       profile.muted = !profile.muted
       save()
       sounds.unlock()
-      if (battle) overlay("pause", pause(profile.muted))
+      if (battle) overlay("pause", pause(profile.muted, profile.hacker))
       else home(false)
       break
     case "full":
@@ -204,7 +217,7 @@ window.addEventListener("keydown", (e) => {
   sounds.unlock()
   if (k === "escape" || e.code === "Space") {
     e.preventDefault()
-    overlay("pause", pause(profile.muted))
+    overlay("pause", pause(profile.muted, profile.hacker))
   }
   if (k === "arrowleft" || k === "arrowright") arrow = k === "arrowleft" ? -1 : 1
   if (/^[1-7]$/.test(k)) recruit(kinds[Number(k) - 1])
@@ -214,7 +227,7 @@ window.addEventListener("keyup", (e) => {
   if (e.key.startsWith("Arrow")) arrow = 0
 })
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && battle && !dialog.open) overlay("pause", pause(profile.muted))
+  if (document.hidden && battle && !dialog.open) overlay("pause", pause(profile.muted, profile.hacker))
 })
 window.addEventListener("resize", () => {
   if (field && battle) field.draw(battle, 0)
@@ -252,5 +265,6 @@ function frame(now: number) {
   }
   requestAnimationFrame(frame)
 }
+root.classList.toggle("hacker", profile.hacker)
 home()
 requestAnimationFrame(frame)

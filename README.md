@@ -11,6 +11,7 @@ Open `dist/Stick Siege.html` in a modern browser. The file includes the artwork,
 - Tap a fighter to control it. Tap terrain to move, or target an enemy. Tap the fighter again or choose an army order to release it.
 - Drag the battlefield or tap the overview map to look around. Left and right arrows move your selected fighter or pan the camera. Space pauses.
 - Spend crystals between battles in the **Armory**. After your first victory, tap the stage name on the title screen to replay earlier battles.
+- Flip **Hacker mode** on the title screen or in the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown, even mid-battle. The red keep keeps its normal rules.
 
 ## Balance
 

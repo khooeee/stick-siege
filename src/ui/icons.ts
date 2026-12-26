@@ -22,6 +22,8 @@ const icons = {
   left: '<path d="m30 6 7 7-12 11 12 11-7 7-19-18Z"/>',
   right: '<path d="m18 6-7 7 12 11-12 11 7 7 19-18Z"/>',
   star: '<path d="m24 3 6 13 15 2-11 11 3 15-13-7-13 7 3-15L3 18l15-2Z" fill="#ffce53"/>',
+  terminal:
+    '<path d="M9 13 19 24 9 35" fill="none" stroke="currentColor" stroke-width="5"/><path d="M25 35H39" stroke="currentColor" stroke-width="5"/>',
 }
 export function icon(name: keyof typeof icons) {
   return `<svg viewBox="0 0 48 48" class="icon" fill="currentColor" stroke="#241627" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[name]}</svg>`

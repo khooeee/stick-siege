@@ -9,6 +9,7 @@ export type Profile = {
   difficulty: Difficulty
   victories: Record<Difficulty, number>
   muted: boolean
+  hacker: boolean
 }
 export function fresh(): Profile {
   return {
@@ -16,6 +17,7 @@ export function fresh(): Profile {
     ranks: {},
     difficulty: "Normal",
     muted: false,
+    hacker: false,
     victories: { Easy: 0, Normal: 0, Hard: 0, Impossible: 0 },
   }
 }
@@ -48,6 +50,7 @@ export function restore(json: string): Profile {
     if (!data || typeof data !== "object") return p
     if (difficulties.includes(data.difficulty)) p.difficulty = data.difficulty
     p.muted = data.muted === true
+    p.hacker = data.hacker === true
     if (Number.isSafeInteger(data.gems) && data.gems >= 0) p.gems = data.gems
     for (const mode of difficulties) {
       const wins = data.victories?.[mode]

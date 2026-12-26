@@ -15,6 +15,7 @@ export function menu(p: Profile, stage: number) {
     </div>
     <section class="menu">
       ${title}
+      ${p.hacker ? `<div class="terminal">root@stick-siege:~# ./unlock-all --free --no-cooldown<br><span class="ok">ACCESS GRANTED</span> · 7 units · $0 · 0s cooldown<span class="cursor">_</span></div>` : ""}
       <div class="selector" aria-label="Difficulty">
         <button id="easier" aria-label="Previous difficulty">${icon("left")}</button>
         <button id="difficulty" aria-label="Difficulty, ${mode}. Choose difficulty">
@@ -27,6 +28,9 @@ export function menu(p: Profile, stage: number) {
       <div class="pair">
         <button class="plaque" id="armory">${icon("anvil")}Armory${p.gems >= 2 ? '<b class="notice"></b>' : ""}</button>
         <button class="plaque" id="guide">${icon("book")}Guide</button>
+      </div>
+      <div class="pair">
+        <button id="hacker" class="plaque toggle${p.hacker ? " on" : ""}" aria-pressed="${p.hacker}">${icon("terminal")} Hacker mode: ${p.hacker ? "on" : "off"}</button>
       </div>
       ${progress ? `<button id="map" class="stageLink">${icon("star")} ${stage + 1} · ${stages[stage]} ${icon("right")}</button>` : ""}
     </section>`

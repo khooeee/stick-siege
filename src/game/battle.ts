@@ -1,7 +1,7 @@
 import { army, miners, produce, spawn, step, train, type Army } from "./army.ts"
 import { fight, type Control, type Effect, type Shot } from "./combat.ts"
 import { difficulties, type Profile } from "./progress.ts"
-import { type Kind } from "./roster.ts"
+import { stats, type Kind } from "./roster.ts"
 
 const waves: Kind[][] = [
   ["Swordwrath", "Archidon", "Swordwrath", "Berserker", "Archidon", "Mage", "Swordwrath", "Giant"],
@@ -28,6 +28,7 @@ export class Battle {
     this.difficulty = difficulties.indexOf(profile.difficulty)
     const power = this.difficulty
     this.blue = army(1, structuredClone(profile.ranks))
+    this.blue.hacker = profile.hacker
     this.red = army(-1, { Berserker: [stage] }, 100 + power * 90 + stage * 50, 1350 + stage * 275 + power * 200)
     this.nextAttack = [45, 32, 24, 17][power]
     for (const a of [this.blue, this.red]) {
@@ -70,5 +71,17 @@ export class Battle {
     const left = this.blue.castle.hp <= 0,
       right = this.red.castle.hp <= 0
     if (left || right) this.result = left && right ? "Draw" : right ? "Victory" : "Defeat"
+  }
+}
+// Flip hacker mode in a running battle: the player's army goes free and
+// instant, and every fighter on the field loses its attack cooldown at once.
+// The red army keeps the normal rules.
+export function setHacker(b: Battle, on: boolean) {
+  const a = b.blue
+  a.hacker = on
+  if (on && a.queue.length) a.training = 0
+  for (const u of a.units) {
+    u.stat = stats(u.kind, a.ranks)
+    if (on) u.stat.period = 0
   }
 }

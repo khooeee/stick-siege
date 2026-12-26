@@ -20,7 +20,7 @@ export function hud(b: Battle) {
   <div id="bounds"></div>
   <header>
     ${health("blue", "Your keep")}
-    <div class="level"><strong>${stages[b.stage]}</strong><small>${difficulties[b.difficulty]} · <span id="clock"></span></small></div>
+    <div class="level"><strong>${stages[b.stage]}</strong><small>${difficulties[b.difficulty]} · ${b.blue.hacker ? '<span class="hack">hacker · </span>' : ""}<span id="clock"></span></small></div>
     ${health("red", "Enemy keep")}
     <button id="pause" class="round" aria-label="Pause">${icon("pause")}</button>
   </header>
@@ -42,7 +42,7 @@ export function hud(b: Battle) {
       <button class="card" id="${k}" data-train="${k}" title="${k} · ${descriptions[k]}">
         <span class="key">${i + 1}</span>${portrait(k)}
         <span class="unitname">${k}</span>
-        <span class="cost">${icon("coin")}${base[k].gold}</span>
+        <span class="cost${b.blue.hacker ? " free" : ""}">${b.blue.hacker ? "FREE" : icon("coin") + base[k].gold}</span>
         <b class="badge"></b><i></i>
       </button>`,
       )
@@ -89,9 +89,15 @@ export function update(b: Battle, field: Field) {
   for (const k of kinds) {
     const card = byId(k)
     const count = a.queue.filter((v) => v === k).length
-    card.classList.toggle("poor", a.gold < base[k].gold || room(a) <= 0 || (k === "Miner" && miners(a) >= 6))
+    card.classList.toggle("poor", (!a.hacker && a.gold < base[k].gold) || room(a) <= 0 || (k === "Miner" && miners(a) >= 6))
     card.querySelector("b")!.textContent = count ? String(count) : ""
     card.querySelector("i")!.style.width = (a.queue[0] === k ? 100 * (1 - a.training / base[k].train) : 0) + "%"
+    const cost = card.querySelector<HTMLElement>(".cost")!
+    if (cost.dataset.free !== String(a.hacker)) {
+      cost.dataset.free = String(a.hacker)
+      cost.classList.toggle("free", a.hacker)
+      cost.innerHTML = a.hacker ? "FREE" : icon("coin") + base[k].gold
+    }
   }
   document.querySelectorAll<HTMLElement>("[data-order]").forEach((button) => {
     button.classList.toggle("chosen", button.dataset.order === a.order)
