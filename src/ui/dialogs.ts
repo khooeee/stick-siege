@@ -32,6 +32,8 @@ export function guide() {
     <h2>${icon("shield")} Lead a fighter</h2>
     <p>Tap your fighter to take command. Tap the ground to move, or a foe to chase it. Fighters strike automatically. Tap again or choose an order to release. Drag the field or tap the little map at the top to look around.</p>
     <p>Keyboard shortcuts include 1–7 to train, A / D / R for orders, arrows to move or pan, and Space to pause.</p>
+    <h2>${icon("terminal")} Hacker mode</h2>
+    <p>Flip the Hacker switch on the title screen or the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown. The red keep keeps its normal rules. Flipping it mid-battle hacks the fighters already on your field.</p>
     <h2>${icon("gem")} Grow your army</h2>
     <p>Finish a battle to earn a crystal for every four enemies defeated, up to three. Win to earn more and unlock the next battlefield. Armory upgrades last across all difficulties.</p>
     ${kinds.map((k) => `<div class="bio">${portrait(k)}<div><strong>${k}</strong><br>${descriptions[k]}</div></div>`).join("")}
@@ -103,18 +105,19 @@ export const modes = (p: Profile) =>
       )
       .join(""),
   )
-export function pause(muted: boolean) {
+export function pause(muted: boolean, hacker: boolean) {
   return panel(
     "Paused",
     `
     <button id="resume" class="plaque primary">Resume</button>
     <button id="guide" class="plaque">${icon("book")}Guide</button>
+    <button id="hacker" class="plaque toggle${hacker ? " on" : ""}" aria-pressed="${hacker}">${icon("terminal")} Hacker mode ${hacker ? "on" : "off"}</button>
     <button id="sound" class="plaque">${icon(muted ? "mute" : "sound")}Sound ${muted ? "off" : "on"}</button>
     <button id="retry" class="plaque">Restart battle</button>
     <button id="home" class="plain">Leave battle</button>`,
   )
 }
-export function result(outcome: string, stage: number, earned: number, kills: number) {
+export function result(outcome: string, stage: number, earned: number, kills: number, hacker: boolean) {
   const win = outcome === "Victory"
   const last = stage === stages.length - 1
   return `<div class="panel">
@@ -122,7 +125,7 @@ export function result(outcome: string, stage: number, earned: number, kills: nu
     <h1>${win && last ? "Campaign won!" : outcome}</h1>
     <p>${stages[stage]} · ${kills} defeated</p>
     <div class="balance">${icon("gem")} +${earned} crystals</div>
-    ${!win ? "<p>Try training miners early and sheltering Archidons behind your front line.</p>" : ""}
+    ${hacker ? `<p class="note">${win ? "root@siege: red keep pwned. gg" : "segmentation fault (core dumped)"}</p>` : !win ? "<p>Try training miners early and sheltering Archidons behind your front line.</p>" : ""}
     <button id="${win && !last ? "next" : "retry"}" class="plaque primary">${win ? (last ? "Play again" : "Next battle") : "Try again"}</button>
     <button id="armory" class="plaque">${icon("anvil")}Armory</button>
     <button id="home" class="plain">Main menu</button>

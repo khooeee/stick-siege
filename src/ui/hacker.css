@@ -1,0 +1,43 @@
+.terminal {
+  width: 79%;
+  margin-bottom: 1em;
+  padding: 0.55em 0.8em;
+  text-align: left;
+  font:
+    700 0.72em ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: #7dff8a;
+  background: #050d07eb;
+  border: 1px solid #2c5c34;
+  border-radius: 8px;
+  text-shadow: 0 0 0.5em #2cff5a55;
+}
+.terminal .ok {
+  color: #eaffea;
+}
+.terminal .cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.plaque.toggle.on {
+  color: #7dff8a;
+  background: linear-gradient(#0d2412, #07130a);
+  border-color: #3c7a46;
+  text-shadow: 0 0 0.45em #2cff5a66;
+}
+#game.hacker #toast {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #7dff8a;
+  background: #050d07eb;
+  border: 1px solid #2c5c34;
+}
+.level small .hack,
+.cost.free {
+  color: #7dff8a;
+}

@@ -37,14 +37,16 @@ export type Army = {
   units: Fighter[]
   nextId: number
   kills: number
+  hacker: boolean
 }
 export function army(side: Side, ranks: Ranks, gold = 450, max = 2000): Army {
   const castle = { side, x: side === 1 ? 125 : width - 125, max, hp: max }
-  return { side, ranks, gold, castle, order: "Defend", training: 0, queue: [], units: [], nextId: 1, kills: 0 }
+  return { side, ranks, gold, castle, order: "Defend", training: 0, queue: [], units: [], nextId: 1, kills: 0, hacker: false }
 }
 export function spawn(a: Army, kind: Kind, x = a.castle.x, shadow = false) {
   const id = a.nextId++
   const stat = stats(kind, a.ranks)
+  if (a.hacker) stat.period = 0
   const u: Fighter = {
     id,
     side: a.side,
@@ -74,22 +76,22 @@ export function room(a: Army) {
   return capacity - a.units.length - a.queue.length
 }
 export function train(a: Army, kind: Kind) {
-  if (room(a) <= 0 || (kind === "Miner" && miners(a) >= 6) || a.gold < base[kind].gold) return false
-  a.gold -= base[kind].gold
-  if (!a.queue.length) a.training = base[kind].train
+  if (room(a) <= 0 || (kind === "Miner" && miners(a) >= 6) || (!a.hacker && a.gold < base[kind].gold)) return false
+  if (!a.hacker) a.gold -= base[kind].gold
+  if (!a.queue.length) a.training = a.hacker ? 0 : base[kind].train
   a.queue.push(kind)
   return true
 }
 export function cancel(a: Army) {
   const last = a.queue.pop()
-  if (last) a.gold += base[last].gold
+  if (last && !a.hacker) a.gold += base[last].gold
   if (!a.queue.length) a.training = 0
 }
 export function produce(a: Army, income: number) {
   a.gold += income * step
   if (a.queue.length && (a.training -= step) <= 0) {
     spawn(a, a.queue.shift()!)
-    a.training = a.queue.length ? base[a.queue[0]].train : 0
+    a.training = a.queue.length ? (a.hacker ? 0 : base[a.queue[0]].train) : 0
   }
 }
 export function walk(u: Fighter, x: number) {
