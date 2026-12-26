@@ -32,8 +32,8 @@ export function guide() {
     <h2>${icon("shield")} Lead a fighter</h2>
     <p>Tap your fighter to take command. Tap the ground to move, or a foe to chase it. Fighters strike automatically. Tap again or choose an order to release. Drag the field or tap the little map at the top to look around.</p>
     <p>Keyboard shortcuts include 1–7 to train, A / D / R for orders, arrows to move or pan, and Space to pause.</p>
-    <h2>${icon("terminal")} Hacker mode</h2>
-    <p>Flip the Hacker switch on the title screen or the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown. The red keep keeps its normal rules. Flipping it mid-battle hacks the fighters already on your field.</p>
+    <h2>${icon("terminal")} Hacker Version</h2>
+    <p>Flip the Hacker switch on the title screen or the pause menu. Your units become free and instant: no gold, no training time, no attack cooldown. The enemy gets extra gold and attacks twice as often. Your free army still has the upper hand. Flipping it mid-battle hacks the fighters already on your field.</p>
     <h2>${icon("gem")} Grow your army</h2>
     <p>Finish a battle to earn a crystal for every four enemies defeated, up to three. Win to earn more and unlock the next battlefield. Armory upgrades last across all difficulties.</p>
     ${kinds.map((k) => `<div class="bio">${portrait(k)}<div><strong>${k}</strong><br>${descriptions[k]}</div></div>`).join("")}
@@ -111,7 +111,7 @@ export function pause(muted: boolean, hacker: boolean) {
     `
     <button id="resume" class="plaque primary">Resume</button>
     <button id="guide" class="plaque">${icon("book")}Guide</button>
-    <button id="hacker" class="plaque toggle${hacker ? " on" : ""}" aria-pressed="${hacker}">${icon("terminal")} Hacker mode ${hacker ? "on" : "off"}</button>
+    <button id="hacker" class="plaque toggle${hacker ? " on" : ""}" aria-pressed="${hacker}">${icon("terminal")} Hacker Version ${hacker ? "on" : "off"}</button>
     <button id="sound" class="plaque">${icon(muted ? "mute" : "sound")}Sound ${muted ? "off" : "on"}</button>
     <button id="retry" class="plaque">Restart battle</button>
     <button id="home" class="plain">Leave battle</button>`,

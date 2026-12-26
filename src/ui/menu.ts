@@ -30,7 +30,7 @@ export function menu(p: Profile, stage: number) {
         <button class="plaque" id="guide">${icon("book")}Guide</button>
       </div>
       <div class="pair">
-        <button id="hacker" class="plaque toggle${p.hacker ? " on" : ""}" aria-pressed="${p.hacker}">${icon("terminal")} Hacker mode: ${p.hacker ? "on" : "off"}</button>
+        <button id="hacker" class="plaque toggle${p.hacker ? " on" : ""}" aria-pressed="${p.hacker}">${icon("terminal")} Hacker Version: ${p.hacker ? "on" : "off"}</button>
       </div>
       ${progress ? `<button id="map" class="stageLink">${icon("star")} ${stage + 1} · ${stages[stage]} ${icon("right")}</button>` : ""}
     </section>`

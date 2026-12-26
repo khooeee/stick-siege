@@ -30,7 +30,7 @@ export class Battle {
     this.blue = army(1, structuredClone(profile.ranks))
     this.blue.hacker = profile.hacker
     this.red = army(-1, { Berserker: [stage] }, 100 + power * 90 + stage * 50, 1350 + stage * 275 + power * 200)
-    this.nextAttack = [45, 32, 24, 17][power]
+    this.nextAttack = [45, 32, 24, 17][power] * (profile.hacker ? 0.5 : 1)
     for (const a of [this.blue, this.red]) {
       spawn(a, "Miner", a.castle.x + 150 * a.side)
       spawn(a, "Miner", a.castle.x + 55 * a.side)
@@ -43,7 +43,7 @@ export class Battle {
     const danger = this.blue.units.some((u) => u.x > a.castle.x - 420)
     if (this.elapsed >= this.nextAttack) {
       a.order = "Attack"
-      this.nextAttack = this.elapsed + [42, 29, 23, 16][difficulty]
+      this.nextAttack = this.elapsed + [42, 29, 23, 16][difficulty] * (this.blue.hacker ? 0.5 : 1)
     }
     if (
       a.order === "Attack" &&
@@ -59,14 +59,14 @@ export class Battle {
     } else if (!danger && miners(a) < 2 + difficulty && this.wave >= miners(a)) {
       train(a, "Miner")
     } else if (train(a, buy)) this.wave++
-    this.nextPurchase = this.elapsed + [4, 2, 1, 0.6][difficulty]
+    this.nextPurchase = this.elapsed + [4, 2, 1, 0.6][difficulty] * (this.blue.hacker ? 0.5 : 1)
   }
   tick() {
     if (this.result) return
     this.elapsed += step
     this.commandEnemy()
     produce(this.blue, 6)
-    produce(this.red, [1, 7, 13, 23][this.difficulty] + this.stage * 2)
+    produce(this.red, [1, 7, 13, 23][this.difficulty] + this.stage * 2 + (this.blue.hacker ? 45 : 0))
     fight(this.blue, this.red, this.shots, this.control, this.fx)
     const left = this.blue.castle.hp <= 0,
       right = this.red.castle.hp <= 0
@@ -75,9 +75,10 @@ export class Battle {
 }
 // Flip hacker mode in a running battle: the player's army goes free and
 // instant, and every fighter on the field loses its attack cooldown at once.
-// The red army keeps the normal rules.
+// The enemy gets more income and attacks sooner while the mode is active.
 export function setHacker(b: Battle, on: boolean) {
   const a = b.blue
+  if (on && !a.hacker) b.nextAttack = Math.min(b.nextAttack, b.elapsed + 8)
   a.hacker = on
   if (on && a.queue.length) a.training = 0
   for (const u of a.units) {

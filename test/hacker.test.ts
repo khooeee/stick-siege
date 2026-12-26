@@ -74,3 +74,13 @@ test("The hacker preference is saved and restored", () => {
   assert.equal(restore('{"hacker":true}').hacker, true)
   assert.equal(restore("{}").hacker, false)
 })
+
+test("Hacker enemies attack sooner and receive extra resources", () => {
+  const normal = new Battle(fresh(), 0)
+  const hacker = new Battle({ ...fresh(), hacker: true }, 0)
+  assert.ok(hacker.nextAttack < normal.nextAttack)
+  normal.tick()
+  hacker.tick()
+  assert.ok(hacker.red.gold > normal.red.gold)
+  assert.ok(hacker.nextPurchase < normal.nextPurchase)
+})
