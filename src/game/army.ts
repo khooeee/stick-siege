@@ -3,6 +3,8 @@ import { base, stats, type Kind, type Ranks, type Stats } from "./roster.ts"
 export const width = 1960
 export const step = 1 / 30
 export const capacity = 36
+export const keepHealth = 2000
+export const hackerKeepHealth = 50000
 export type Side = 1 | -1
 export type Order = "Attack" | "Defend" | "Retreat"
 export type Fighter = {
@@ -39,7 +41,7 @@ export type Army = {
   kills: number
   hacker: boolean
 }
-export function army(side: Side, ranks: Ranks, gold = 450, max = 2000): Army {
+export function army(side: Side, ranks: Ranks, gold = 450, max = keepHealth): Army {
   const castle = { side, x: side === 1 ? 125 : width - 125, max, hp: max }
   return { side, ranks, gold, castle, order: "Defend", training: 0, queue: [], units: [], nextId: 1, kills: 0, hacker: false }
 }

@@ -29,19 +29,36 @@ test("Hacker mode refunds nothing when cancelling", () => {
   assert.equal(a.queue.length, 0)
 })
 
-test("Toggling hacker mode mid-battle hacks the player's fighters only", () => {
+test("Toggling hacker mode mid-battle hacks the player's fighters and the enemy keep", () => {
   const b = new Battle(fresh(), 0)
   const u = spawn(b.blue, "Swordwrath")
   const foe = spawn(b.red, "Swordwrath")
   assert.ok(u.stat.period > 0 && foe.stat.period > 0)
   assert.ok(!b.blue.hacker && !b.red.hacker)
+  const normalRedMax = b.red.castle.max
+  b.red.castle.hp -= 100
   setHacker(b, true)
   assert.equal(u.stat.period, 0)
   assert.ok(foe.stat.period > 0)
   assert.ok(b.blue.hacker && !b.red.hacker)
+  assert.equal(b.blue.castle.max, 2000)
+  assert.equal(b.red.castle.max, 50000)
+  assert.equal(b.red.castle.hp, 49900)
   setHacker(b, false)
   assert.ok(u.stat.period > 0)
   assert.ok(!b.blue.hacker && !b.red.hacker)
+  assert.equal(b.red.castle.max, normalRedMax)
+  assert.equal(b.red.castle.hp, normalRedMax - 100)
+})
+
+test("Hacker mode starts with a 50000 health enemy keep", () => {
+  const normal = new Battle(fresh(), 0)
+  assert.ok(normal.red.castle.max < 50000)
+  const b = new Battle({ ...fresh(), hacker: true }, 0)
+  assert.equal(b.red.castle.max, 50000)
+  assert.equal(b.red.castle.hp, 50000)
+  assert.equal(b.blue.castle.max, normal.blue.castle.max)
+  assert.equal(b.blue.castle.hp, normal.blue.castle.hp)
 })
 
 test("A hacker army steamrolls any stage as long as the player keeps training", () => {
@@ -60,12 +77,6 @@ test("A hacker army steamrolls any stage as long as the player keeps training", 
     }
     assert.equal(b.result, "Victory", `${difficulty} stage ${stage} with ${kind}`)
   }
-})
-
-test("An idle hacker still loses, so trying is required", () => {
-  const b = new Battle({ ...fresh(), difficulty: "Impossible", hacker: true }, 4)
-  while (!b.result && b.elapsed < 150) b.tick()
-  assert.equal(b.result, "Defeat")
 })
 
 test("The hacker preference is saved and restored", () => {

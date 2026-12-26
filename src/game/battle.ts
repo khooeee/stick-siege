@@ -1,4 +1,4 @@
-import { army, miners, produce, spawn, step, train, type Army } from "./army.ts"
+import { army, hackerKeepHealth, miners, produce, spawn, step, train, type Army } from "./army.ts"
 import { fight, type Control, type Effect, type Shot } from "./combat.ts"
 import { difficulties, type Profile } from "./progress.ts"
 import { stats, type Kind } from "./roster.ts"
@@ -10,6 +10,13 @@ const waves: Kind[][] = [
   ["Mage", "Swordwrath", "Archidon", "Berserker", "Giant", "Archidon", "Mage", "Giant"],
   ["Berserker", "Mage", "Archidon", "Giant", "Mage", "Berserker", "Giant", "Necromancer"],
 ]
+const redKeepHealth = (stage: number, power: number) => 1350 + stage * 275 + power * 200
+// Hacker mode grows the red keep to 50000 health while preserving damage taken.
+function hackRedKeep(b: Battle, on: boolean) {
+  const damage = b.red.castle.max - b.red.castle.hp
+  b.red.castle.max = on ? hackerKeepHealth : redKeepHealth(b.stage, b.difficulty)
+  b.red.castle.hp = Math.max(0, b.red.castle.max - damage)
+}
 export class Battle {
   blue: Army
   red: Army
@@ -29,7 +36,8 @@ export class Battle {
     const power = this.difficulty
     this.blue = army(1, structuredClone(profile.ranks))
     this.blue.hacker = profile.hacker
-    this.red = army(-1, { Berserker: [stage] }, 100 + power * 90 + stage * 50, 1350 + stage * 275 + power * 200)
+    this.red = army(-1, { Berserker: [stage] }, 100 + power * 90 + stage * 50, redKeepHealth(stage, power))
+    if (profile.hacker) hackRedKeep(this, true)
     this.nextAttack = [45, 32, 24, 17][power]
     for (const a of [this.blue, this.red]) {
       spawn(a, "Miner", a.castle.x + 150 * a.side)
@@ -74,11 +82,12 @@ export class Battle {
   }
 }
 // Flip hacker mode in a running battle: the player's army goes free and
-// instant, and every fighter on the field loses its attack cooldown at once.
-// The red army keeps the normal rules.
+// instant, every fighter on the field loses its attack cooldown at once,
+// and the red keep grows to 50000 health. The player's keep is untouched.
 export function setHacker(b: Battle, on: boolean) {
   const a = b.blue
   a.hacker = on
+  hackRedKeep(b, on)
   if (on && a.queue.length) a.training = 0
   for (const u of a.units) {
     u.stat = stats(u.kind, a.ranks)
