@@ -1,0 +1,247 @@
+.cover,
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cover {
+  background: #17112f url("../../assets/watch.png") center 45% / cover no-repeat;
+}
+.tools {
+  position: absolute;
+  top: max(3.6vh, env(safe-area-inset-top));
+  right: max(2.7vw, env(safe-area-inset-right));
+  display: flex;
+  gap: clamp(12px, 1.1vw, 24px);
+}
+.tools .round {
+  background: linear-gradient(#3e3253ee, #211b38ee);
+  border-color: #e2bd88;
+}
+.menu {
+  --size: min(39vw, 73vh);
+  position: absolute;
+  width: var(--size);
+  top: 49%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: calc(var(--size) * 0.048);
+}
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.27em 0.13em #08091677);
+  margin-bottom: 0.55em;
+}
+.selector {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border: 2px solid #9d7d75;
+  box-shadow:
+    0 0 0 0.11em #141024,
+    inset 0 0 0.45em #0f0a20,
+    0 0.13em 0.1em #08071766;
+  background: #19152ce0;
+  width: 62%;
+  height: 2.26em;
+  border-radius: 2em;
+  margin-bottom: 1em;
+}
+.selector button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4em;
+}
+.selector .icon {
+  color: var(--gold);
+  width: 1.03em;
+}
+#difficulty {
+  flex: 1;
+  gap: 0.55em;
+  line-height: 1;
+  text-shadow: 0 2px #110b1e;
+  font-size: 0.95em;
+  padding: 0;
+}
+.pips {
+  display: flex;
+  height: 0.76em;
+  transform: skew(-10deg);
+  align-items: end;
+  gap: 0.095em;
+}
+.pips i {
+  background: #544760;
+  width: 0.19em;
+  border-radius: 1px;
+}
+.pips .lit {
+  background: var(--gold);
+  box-shadow: 0 0 0.14em #f2a83c80;
+}
+.pips i:nth-child(1) {
+  height: 39%;
+}
+.pips i:nth-child(2) {
+  height: 59%;
+}
+.pips i:nth-child(3) {
+  height: 80%;
+}
+.pips i:nth-child(4) {
+  height: 100%;
+}
+.menu .play,
+.pair {
+  width: 79%;
+}
+.play {
+  font-size: 1.72em;
+  height: 1.96em;
+  letter-spacing: 0.06em;
+  gap: 0.28em;
+  flex-direction: row;
+}
+.play .icon {
+  width: 1.42em;
+  height: 1.42em;
+}
+.play::before,
+.play::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  width: 0.18em;
+  height: 0.18em;
+  background: #ba5926;
+  box-shadow: 1px 1px 1px #ffe57c;
+  transform: rotate(45deg);
+}
+.play::after {
+  left: auto;
+  right: 5%;
+}
+.pair {
+  display: flex;
+  gap: 0.76em;
+  margin-top: 1.16em;
+}
+.pair button {
+  flex: 1;
+  font-size: 0.88em;
+  height: 2.85em;
+  border-color: #d3b699;
+  padding: 0 0.35em;
+}
+.pair .icon {
+  width: 1.36em;
+  height: 1.36em;
+}
+.notice {
+  position: absolute;
+  right: -0.28em;
+  top: -0.28em;
+  border-radius: 50%;
+  background: #69f8de;
+  width: 0.7em;
+  height: 0.7em;
+  box-shadow:
+    0 0 0.5em #27f9cf,
+    inset 0 0 0 2px #125366;
+}
+.stageLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  margin-top: 1.2em;
+  background: #171126bd;
+  border-radius: 2em;
+  padding: 0.35em 0.95em;
+  font:
+    900 0.75em Nunito,
+    sans-serif;
+}
+.motes i {
+  position: absolute;
+  border-radius: 50%;
+  width: 4px;
+  height: 4px;
+  background: #ffedac;
+  box-shadow: 0 0 5px 1px #ff9e40;
+  animation: drift 9s infinite ease-in-out both;
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  28%,
+  64% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(-25px, -40px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -106px);
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .menu {
+    --size: 45vw;
+    left: 25%;
+  }
+  .cover {
+    background-position: 56% 45%;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .cover {
+    background-position: 66% 45%;
+  }
+  .menu {
+    --size: 51vw;
+    left: 27%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .cover {
+    background-size: auto 74%;
+    background-position: 87% top;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, #17112f40 38%, #17112f 73%, #0f0c20);
+  }
+  .menu {
+    --size: min(85vw, 55vh);
+    top: auto;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .tools {
+    right: 5%;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .menu {
+    --size: min(43vw, 77vh);
+    left: 24%;
+  }
+  .tools .round {
+    font-size: 14px;
+  }
+}

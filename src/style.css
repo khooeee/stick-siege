@@ -1,0 +1,150 @@
+@import "./ui/menu.css";
+@import "./ui/dialogs.css";
+@import "./ui/hud.css";
+@import "./ui/compact.css";
+@font-face {
+  font-family: Lilita;
+  src: url("../node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2");
+}
+@font-face {
+  font-family: Nunito;
+  src: url("../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2");
+  font-weight: 200 1000;
+}
+:root {
+  color-scheme: dark;
+  --gold: #ffcf68;
+  --paper: #fff4d6;
+  --night: #110e20;
+  --aqua: #58ede1;
+  --depth: 0 0.15em #2b243e, 0 0.23em var(--night), 0 0.28em 0.4em #08091d7d;
+}
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: #121025;
+  color: var(--paper);
+  font:
+    750 16px Nunito,
+    sans-serif;
+}
+button {
+  font:
+    400 1em Lilita,
+    sans-serif;
+  color: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    filter 0.14s,
+    transform 0.14s;
+}
+button:disabled {
+  filter: saturate(0.25) brightness(0.66);
+  cursor: default;
+}
+button:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  button:enabled:hover {
+    filter: brightness(1.18);
+    transform: translateY(-2px);
+  }
+}
+button:enabled:active {
+  transform: translateY(2px) scale(0.98);
+  filter: brightness(0.95);
+}
+button .icon {
+  display: block;
+  flex-shrink: 0;
+}
+.icon {
+  height: 1.25em;
+  width: 1.25em;
+  vertical-align: middle;
+}
+.round,
+.plaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 0.35em;
+  text-shadow: 0 0.1em #171326;
+  background: linear-gradient(174deg, #635977 0%, #423d62 49%, #35314e 51%, #29253e 100%);
+  border: 0.1em solid #bda5a0;
+  border-radius: 0.48em;
+  box-shadow:
+    inset 0 0.08em #fff4,
+    inset 0 -0.11em #130e265c,
+    0 0 0 0.12em var(--night),
+    var(--depth);
+}
+.round {
+  width: 2.28em;
+  height: 2.28em;
+  border-radius: 50%;
+  font-size: clamp(16px, 2.8vh, 24px);
+  color: var(--paper);
+}
+.round .icon {
+  width: 57%;
+  height: 57%;
+}
+.plaque {
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  padding: 0.48em 0.6em;
+  white-space: nowrap;
+}
+.plaque .icon {
+  height: 1.4em;
+  width: 1.4em;
+  filter: drop-shadow(0 2px 0 #120d2766);
+}
+.plaque.primary {
+  color: #452020;
+  background: linear-gradient(177deg, #ffeb8d, #ffce4c 49%, #ffbf33 51%, #f49a24);
+  text-shadow: 0 0.055em #fff195;
+  border-color: #ffec99;
+  box-shadow:
+    inset 0 0.07em #fff5bc,
+    inset 0 -0.1em #e78427,
+    0 0 0 0.085em #562330,
+    0 0.15em #943d1b,
+    0 0.21em 0.01em 0.05em #150e22,
+    0 0.33em 0.46em #0b071874;
+}
+.plain {
+  display: inline-flex;
+  align-items: center;
+  color: var(--paper);
+  padding: 0.4em;
+  text-shadow: 0 2px #1a1426;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
